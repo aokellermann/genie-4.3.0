@@ -88,6 +88,7 @@ task dockerBuildAppImage(type: Exec, group: "Docker", description: "Build docker
 
     def commandArgs = new ArrayList<>()
     commandArgs.add("docker")
+    commandArgs.add("buildx")
     commandArgs.add("build")
     commandArgs.add("--force-rm")
     commandArgs.add("--build-arg")
@@ -98,6 +99,8 @@ task dockerBuildAppImage(type: Exec, group: "Docker", description: "Build docker
         commandArgs.add("-t")
         commandArgs.add(tag)
     }
+    commandArgs.add("--platform")
+    commandArgs.add("linux/amd64,linux/arm64")
     commandArgs.add(".")
 
     commandLine commandArgs
